@@ -1,0 +1,21 @@
+<svg width="860" height="164" viewBox="0 0 860 164" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="1" y="1" width="858" height="162" rx="14" fill="#0f172a" stroke="#24324a" stroke-width="1.2"/>
+
+  <text x="24" y="34" fill="#7dd3fc" font-family="'JetBrains Mono', Consolas, monospace" font-size="11.5" font-weight="700" letter-spacing="0.8">// LIVE GITHUB TELEMETRY</text>
+  <text x="836" y="34" text-anchor="end" fill="#64748b" font-family="'JetBrains Mono', Consolas, monospace" font-size="10">Synced via GitHub Actions · 2026-12-28</text>
+
+  <!-- Language Bar -->
+  <rect x="24" y="54" width="500" height="12" rx="6" fill="#172033"/>
+  <rect x="24.0" y="54" width="251.0" height="12" rx="6" fill="#38bdf8"/><rect x="275.0" y="54" width="184.5" height="12" rx="0" fill="#3b82f6"/><rect x="459.5" y="54" width="31.0" height="12" rx="0" fill="#60a5fa"/><rect x="490.5" y="54" width="33.5" height="12" rx="6" fill="#a78bfa"/>
+  <circle cx="28" cy="84" r="4" fill="#38bdf8"/><text x="37" y="88" fill="#cbd5e1" font-family="'JetBrains Mono', Consolas, monospace" font-size="11">Rust 50.2%</text><circle cx="136" cy="84" r="4" fill="#3b82f6"/><text x="145" y="88" fill="#cbd5e1" font-family="'JetBrains Mono', Consolas, monospace" font-size="11">TypeScript 36.9%</text><circle cx="276.4" cy="84" r="4" fill="#60a5fa"/><text x="285.4" y="88" fill="#cbd5e1" font-family="'JetBrains Mono', Consolas, monospace" font-size="11">JavaScript 6.2%</text><circle cx="409.4" cy="84" r="4" fill="#a78bfa"/><text x="418.4" y="88" fill="#cbd5e1" font-family="'JetBrains Mono', Consolas, monospace" font-size="11">Kotlin 2.9%</text>
+
+  <!-- Equalizer Bars -->
+  <rect x="24" y="122" width="18" height="22" rx="3.5" fill="#38bdf8" opacity="0.88"/><rect x="49" y="108" width="18" height="36" rx="3.5" fill="#3b82f6" opacity="0.88"/><rect x="74" y="116" width="18" height="28" rx="3.5" fill="#8b5cf6" opacity="0.88"/><rect x="99" y="96" width="18" height="48" rx="3.5" fill="#38bdf8" opacity="0.88"/><rect x="124" y="104" width="18" height="40" rx="3.5" fill="#3b82f6" opacity="0.88"/><rect x="149" y="90" width="18" height="54" rx="3.5" fill="#8b5cf6" opacity="0.88"/><rect x="174" y="110" width="18" height="34" rx="3.5" fill="#38bdf8" opacity="0.88"/><rect x="199" y="98" width="18" height="46" rx="3.5" fill="#3b82f6" opacity="0.88"/><rect x="224" y="86" width="18" height="58" rx="3.5" fill="#8b5cf6" opacity="0.88"/><rect x="249" y="114" width="18" height="30" rx="3.5" fill="#38bdf8" opacity="0.88"/><rect x="274" y="100" width="18" height="44" rx="3.5" fill="#3b82f6" opacity="0.88"/><rect x="299" y="92" width="18" height="52" rx="3.5" fill="#8b5cf6" opacity="0.88"/><rect x="324" y="106" width="18" height="38" rx="3.5" fill="#38bdf8" opacity="0.88"/><rect x="349" y="118" width="18" height="26" rx="3.5" fill="#3b82f6" opacity="0.88"/><rect x="374" y="102" width="18" height="42" rx="3.5" fill="#8b5cf6" opacity="0.88"/><rect x="399" y="94" width="18" height="50" rx="3.5" fill="#38bdf8" opacity="0.88"/><rect x="424" y="112" width="18" height="32" rx="3.5" fill="#3b82f6" opacity="0.88"/><rect x="449" y="98" width="18" height="46" rx="3.5" fill="#8b5cf6" opacity="0.88"/><rect x="474" y="108" width="18" height="36" rx="3.5" fill="#38bdf8" opacity="0.88"/><rect x="499" y="120" width="18" height="24" rx="3.5" fill="#3b82f6" opacity="0.88"/>
+
+  <!-- Right Live KPI Column -->
+  <rect x="556" y="48" width="280" height="96" rx="10" fill="#11192a" stroke="#1e293b" stroke-width="1"/>
+  <text x="574" y="74" fill="#f8fafc" font-family="'Segoe UI', Inter, Arial, sans-serif" font-size="15" font-weight="700">9 Open-Source Apps</text>
+  <text x="574" y="96" fill="#94a3b8" font-family="'JetBrains Mono', Consolas, monospace" font-size="11">Flagship: Nodera · Nexora · Notera</text>
+  <text x="574" y="115" fill="#94a3b8" font-family="'JetBrains Mono', Consolas, monospace" font-size="11">Stars: 1 · Forks: 0 · Tehran / Remote</text>
+  <text x="574" y="134" fill="#38bdf8" font-family="'JetBrains Mono', Consolas, monospace" font-size="10.5">Rust · Tauri v2 · React · Python · Django</text>
+</svg>
