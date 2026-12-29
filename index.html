@@ -757,11 +757,8 @@
         <span>GITHUB://thaarfknight-star · CHROMATIC BENTO v2</span>
       </div>
       <div class="strip-controls">
-        <button type="button" class="ctrl-btn active" id="themeBtn">Theme: Auto</button>
-        <button type="button" class="ctrl-btn" id="glitchBurstBtn">⚡ Glitch Pulse</button>
-        <button type="button" class="ctrl-btn active" id="intensityBtn">Glitch: Normal</button>
-        <button type="button" class="ctrl-btn active" id="scanlineBtn">Scanlines: ON</button>
-        <button type="button" class="ctrl-btn" id="syncGhBtn">↻ Sync Live GitHub</button>
+        <a class="ctrl-btn" href="https://github.com/thaarfknight-star" target="_blank" rel="noopener" style="text-decoration:none;">GitHub Profile ↗</a>
+        <a class="ctrl-btn active" href="https://thaarfknight-star.github.io/thaarfknight-star/generator.html" style="text-decoration:none;">✦ Create Yours (GIF Generator)</a>
       </div>
     </div>
 
@@ -814,15 +811,7 @@
             <div class="photo-hud-tag" id="photoHudTag">BLUR-ASCII · HOVER</div>
           </div>
 
-          <div class="portrait-controls">
-            <div class="fx-pills" id="fxModeGroup">
-              <button type="button" class="fx-pill active" data-fx="scan">Cyber Scan</button>
-              <button type="button" class="fx-pill" data-fx="rgb">RGB Split</button>
-              <button type="button" class="fx-pill" data-fx="slice">Slice Tear</button>
-            </div>
-            <label class="upload-label" for="photoFileInput" title="Convert another photo to live ASCII">+ Photo</label>
-            <input type="file" id="photoFileInput" accept="image/*" style="display:none;" />
-          </div>
+
         </div>
       </article>
 
@@ -989,16 +978,9 @@
         toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2400);
       }
 
-      // Browser Theme Auto-Sync (prefers-color-scheme: light / dark) + Optional Override
-      const themeBtn = document.getElementById("themeBtn");
+      // Browser Theme Auto-Sync (prefers-color-scheme: light / dark)
       const mediaLight = window.matchMedia("(prefers-color-scheme: light)");
-      const themeModes = ["auto", "light", "dark"];
-      let themeModeIdx = 0;
-
       function isLightActive() {
-        const mode = themeModes[themeModeIdx];
-        if (mode === "light") return true;
-        if (mode === "dark") return false;
         return mediaLight.matches;
       }
 
@@ -1034,25 +1016,9 @@
       }
 
       function applyTheme(withBurst) {
-        const mode = themeModes[themeModeIdx];
-        if (mode === "auto") {
-          document.documentElement.removeAttribute("data-theme");
-          themeBtn.textContent = `Theme: Auto (${mediaLight.matches ? "Light" : "Dark"})`;
-        } else if (mode === "light") {
-          document.documentElement.setAttribute("data-theme", "light");
-          themeBtn.textContent = "Theme: Light";
-        } else {
-          document.documentElement.setAttribute("data-theme", "dark");
-          themeBtn.textContent = "Theme: Dark";
-        }
+        document.documentElement.removeAttribute("data-theme");
         syncPortraitForTheme(Boolean(withBurst));
       }
-
-      themeBtn.addEventListener("click", () => {
-        themeModeIdx = (themeModeIdx + 1) % themeModes.length;
-        applyTheme(true);
-        showToast(`Theme switched to ${themeBtn.textContent.replace("Theme: ", "")}`);
-      });
 
       if (mediaLight.addEventListener) {
         mediaLight.addEventListener("change", () => applyTheme(true));
@@ -1158,30 +1124,6 @@
         burstPortrait();
       }
 
-      document.getElementById("glitchBurstBtn").addEventListener("click", () => {
-        triggerGlitchBurst();
-        showToast("⚡ Vertical chromatic glitch triggered!");
-      });
-
-      const modes = ["Normal", "Turbo", "Calm"];
-      let modeIdx = 0;
-      const intensityBtn = document.getElementById("intensityBtn");
-      intensityBtn.addEventListener("click", () => {
-        modeIdx = (modeIdx + 1) % modes.length;
-        const m = modes[modeIdx];
-        document.body.classList.remove("calm-glitch", "turbo-glitch");
-        if (m === "Calm") document.body.classList.add("calm-glitch");
-        if (m === "Turbo") document.body.classList.add("turbo-glitch");
-        intensityBtn.textContent = `Glitch: ${m}`;
-      });
-
-      const scanlineBtn = document.getElementById("scanlineBtn");
-      scanlineBtn.addEventListener("click", () => {
-        const off = document.body.classList.toggle("no-scanlines");
-        scanlineBtn.textContent = off ? "Scanlines: OFF" : "Scanlines: ON";
-        scanlineBtn.classList.toggle("active", !off);
-      });
-
       document.getElementById("copyEmailBtn").addEventListener("click", () => {
         const email = "thaarfknight@gmail.com";
         if (navigator.clipboard && navigator.clipboard.writeText) {
@@ -1194,29 +1136,6 @@
           document.execCommand("copy");
           document.body.removeChild(ta);
           showToast("✓ Copied thaarfknight@gmail.com");
-        }
-      });
-
-      // Live GitHub Public API Sync
-      document.getElementById("syncGhBtn").addEventListener("click", async () => {
-        showToast("↻ Fetching live data from GitHub API...");
-        try {
-          const resp = await fetch("https://api.github.com/users/thaarfknight-star");
-          if (!resp.ok) throw new Error("API limit");
-          const data = await resp.json();
-          if (typeof data.public_repos === "number") {
-            document.getElementById("kpiRepos").textContent = String(data.public_repos);
-          }
-          if (typeof data.followers === "number") {
-            document.getElementById("kpiFollowers").textContent = String(data.followers);
-          }
-          if (data.bio) {
-            document.getElementById("bioText").textContent = data.bio;
-          }
-          triggerGlitchBurst();
-          showToast("✓ Live GitHub profile synced!");
-        } catch {
-          showToast("Using verified cached profile data.");
         }
       });
 
@@ -1242,9 +1161,6 @@
       // ================================================================
       const asciiCanvas = document.getElementById("asciiCanvas");
       const actx = asciiCanvas.getContext("2d");
-      const fxModeGroup = document.getElementById("fxModeGroup");
-      const portraitModeBadge = document.getElementById("portraitModeBadge");
-      const photoFileInput = document.getElementById("photoFileInput");
 
       const COLS = 104;
       const ROWS = 78;
@@ -1378,32 +1294,6 @@
         glitchPhotoFrame.classList.toggle("face-revealed");
         fireFaceGlitchTransition();
         syncPortraitForTheme(false);
-      });
-
-      fxModeGroup.addEventListener("click", (e) => {
-        const btn = e.target.closest(".fx-pill");
-        if (!btn) return;
-        fxModeGroup.querySelectorAll(".fx-pill").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        asciiFxMode = btn.dataset.fx;
-        if (asciiFxMode === "slice") {
-          portraitModeBadge.textContent = "SLICE TEAR · 1:1";
-        } else if (asciiFxMode === "rgb") {
-          portraitModeBadge.textContent = "RGB SPLIT · 1:1";
-        } else {
-          portraitModeBadge.textContent = "CYBER SCAN · 1:1";
-        }
-        asciiBurstFrames = 14;
-        syncPortraitForTheme(false);
-      });
-
-      photoFileInput.addEventListener("change", (e) => {
-        const file = e.target.files && e.target.files[0];
-        if (!file) return;
-        customPortraitUrl = URL.createObjectURL(file);
-        loadedSrc = "";
-        syncPortraitForTheme(true);
-        showToast("✓ Photo converted to HD glitch ASCII!");
       });
 
       // Trigger initial portrait load matching current theme

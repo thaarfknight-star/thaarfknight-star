@@ -1,0 +1,1142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GitHub Glitch ASCII Profile &amp; Animated GIF Generator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: dark light;
+      --bg: #05070d;
+      --surface: rgba(11, 16, 28, 0.86);
+      --sub: rgba(6, 10, 20, 0.84);
+      --border: rgba(148, 163, 184, 0.18);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --blue: #00d4ff;
+      --red: #ff1e56;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --bg: #f1f5fb;
+        --surface: rgba(255, 255, 255, 0.90);
+        --sub: #f8fafc;
+        --border: rgba(15, 23, 42, 0.12);
+        --text: #0f172a;
+        --muted: #64748b;
+        --blue: #0066ee;
+        --red: #e11d48;
+      }
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(0, 212, 255, 0.12), transparent 36%),
+        radial-gradient(circle at 88% 12%, rgba(255, 30, 86, 0.12), transparent 38%),
+        var(--bg);
+      color: var(--text);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      padding: 20px 16px 48px;
+    }
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 14px 18px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+    }
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+    .brand h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+    }
+    .brand p {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .btn {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--sub);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 150ms ease;
+    }
+    .btn:hover {
+      border-color: var(--blue);
+      transform: translateY(-1px);
+    }
+    .btn.primary {
+      background: linear-gradient(90deg, #2563eb, var(--red));
+      border-color: transparent;
+      color: #ffffff;
+    }
+    .btn.primary:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    /* Live Preview Card */
+    .preview-card {
+      padding: 16px;
+      border-radius: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .preview-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      color: var(--blue);
+    }
+    .preview-stage {
+      width: 100%;
+      overflow: hidden;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: #05070d;
+      display: flex;
+      justify-content: center;
+    }
+    #previewCanvas {
+      width: 100%;
+      max-width: 900px;
+      height: auto;
+      aspect-ratio: 900 / 304;
+      display: block;
+    }
+    .export-progress {
+      height: 6px;
+      width: 100%;
+      border-radius: 999px;
+      background: var(--sub);
+      overflow: hidden;
+      display: none;
+    }
+    .export-progress.active { display: block; }
+    .export-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--blue), var(--red));
+      transition: width 80ms linear;
+    }
+
+    /* Controls Grid */
+    .studio-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 14px;
+    }
+    .panel {
+      grid-column: span 6;
+      padding: 18px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    @media (max-width: 840px) {
+      .panel { grid-column: span 12; }
+    }
+    .panel-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--blue);
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+    }
+    .field-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .field.full { grid-column: span 2; }
+    .field label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .field input[type="text"],
+    .field select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--sub);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 13px;
+    }
+    .field input[type="color"] {
+      width: 100%;
+      height: 36px;
+      padding: 2px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--sub);
+      cursor: pointer;
+    }
+    .kpi-inputs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+    .pill {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--sub);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .pill.active {
+      border-color: var(--red);
+      background: linear-gradient(90deg, rgba(0, 212, 255, 0.2), rgba(255, 30, 86, 0.2));
+    }
+    .upload-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px dashed var(--blue);
+      background: var(--sub);
+      font-size: 12.5px;
+    }
+    .snippet-box {
+      width: 100%;
+      min-height: 92px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--sub);
+      color: var(--text);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11.5px;
+      resize: vertical;
+    }
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      background: #0b101c;
+      border: 1px solid var(--blue);
+      color: #f8fafc;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 200ms ease;
+      pointer-events: none;
+      z-index: 99;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="header">
+      <div class="brand">
+        <h1>GitHub Glitch ASCII Profile &amp; GIF Generator</h1>
+        <p>Customize your own Bento header, choose glitch effects, upload your photo, and export an animated GIF for GitHub README.md.</p>
+      </div>
+      <div class="header-actions">
+        <button type="button" class="btn" id="copyMdBtn">Copy README Markdown</button>
+        <button type="button" class="btn primary" id="exportGifBtn">⬇ Export Animated GIF</button>
+      </div>
+    </header>
+
+    <section class="preview-card">
+      <div class="preview-top">
+        <span>// LIVE 900×304 GITHUB README PREVIEW</span>
+        <span id="statusLabel" style="color:var(--red);">READY · 60 FPS LIVE</span>
+      </div>
+      <div class="preview-stage">
+        <canvas id="previewCanvas" width="900" height="304"></canvas>
+      </div>
+      <div class="export-progress" id="exportProgress">
+        <div class="export-progress-fill" id="exportProgressFill"></div>
+      </div>
+    </section>
+
+    <section class="studio-grid">
+      <!-- Left Panel: Identity & Text -->
+      <div class="panel">
+        <div class="panel-title">// 1. PROFILE DETAILS</div>
+        <div class="field-grid">
+          <div class="field">
+            <label for="inName">Display Name</label>
+            <input type="text" id="inName" value="Alex Mercer" />
+          </div>
+          <div class="field">
+            <label for="inHandle">GitHub Handle</label>
+            <input type="text" id="inHandle" value="@alex-dev" />
+          </div>
+          <div class="field full">
+            <label for="inBadge">Status Badge</label>
+            <input type="text" id="inBadge" value="● Open to Opportunities (Remote)" />
+          </div>
+          <div class="field full">
+            <label for="inBio1">Bio Line 1</label>
+            <input type="text" id="inBio1" value="Full-Stack Software Engineer · Open-Source Maintainer" />
+          </div>
+          <div class="field full">
+            <label for="inBio2">Bio Line 2</label>
+            <input type="text" id="inBio2" value="Building fast desktop apps, creative tools &amp; modern web experiences." />
+          </div>
+        </div>
+
+        <div class="panel-title" style="margin-top:4px;">// KPI STATS (3 BOXES)</div>
+        <div class="kpi-inputs">
+          <div class="field"><label for="kpi1v">KPI 1 Value</label><input type="text" id="kpi1v" value="24" /></div>
+          <div class="field"><label for="kpi2v">KPI 2 Value</label><input type="text" id="kpi2v" value="v2.0.0" /></div>
+          <div class="field"><label for="kpi3v">KPI 3 Value</label><input type="text" id="kpi3v" value="180" /></div>
+          <div class="field"><label for="kpi1l">KPI 1 Label</label><input type="text" id="kpi1l" value="Public Repos" /></div>
+          <div class="field"><label for="kpi2l">KPI 2 Label</label><input type="text" id="kpi2l" value="Latest Release" /></div>
+          <div class="field"><label for="kpi3l">KPI 3 Label</label><input type="text" id="kpi3l" value="Followers" /></div>
+        </div>
+      </div>
+
+      <!-- Right Panel: Photo, Theme & Glitch Effects -->
+      <div class="panel">
+        <div class="panel-title">// 2. PORTRAIT, THEME &amp; GLITCH EFFECTS</div>
+
+        <div class="upload-box">
+          <span id="photoStatus">Portrait: Sample Silhouette (Upload your 1:1 photo)</span>
+          <label class="btn" for="photoInput" style="padding:6px 11px;">+ Upload Photo</label>
+          <input type="file" id="photoInput" accept="image/*" style="display:none;" />
+        </div>
+
+        <div class="field-grid">
+          <div class="field">
+            <label for="selTheme">Theme Mode</label>
+            <select id="selTheme">
+              <option value="dark" selected>Dark Mode (hero-dark.gif)</option>
+              <option value="light">Light Mode (hero-light.gif)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="selFx">Glitch Effect</label>
+            <select id="selFx">
+              <option value="scan" selected>Cyber Scan</option>
+              <option value="rgb">RGB Split</option>
+              <option value="slice">Slice Tear</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="selDir">Title Glitch Direction</label>
+            <select id="selDir">
+              <option value="vertical" selected>Vertical (Up / Down)</option>
+              <option value="horizontal">Horizontal (Left / Right)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="selReveal">Face Reveal Mode</label>
+            <select id="selReveal">
+              <option value="auto" selected>Censored ASCII + Auto Face-ID Reveal</option>
+              <option value="censor">Censored ASCII Only (Always Redacted)</option>
+              <option value="clean">Clean HD ASCII (No Censor)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="colPrimary">Primary Accent (Blue)</label>
+            <input type="color" id="colPrimary" value="#00d4ff" />
+          </div>
+          <div class="field">
+            <label for="colSecondary">Secondary Accent (Red)</label>
+            <input type="color" id="colSecondary" value="#ff1e56" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label>Quick Color Presets</label>
+          <div class="pill-row" id="presetRow">
+            <button type="button" class="pill active" data-p="#00d4ff" data-s="#ff1e56">Blue × Red</button>
+            <button type="button" class="pill" data-p="#00f59b" data-s="#00d4ff">Matrix Neon</button>
+            <button type="button" class="pill" data-p="#a855f7" data-s="#f59e0b">Violet × Amber</button>
+            <button type="button" class="pill" data-p="#38bdf8" data-s="#f472b6">Vaporwave</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="mdSnippet">GitHub README.md Embed Snippet (Auto Light/Dark)</label>
+          <textarea class="snippet-box" id="mdSnippet" readonly></textarea>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      const canvas = document.getElementById("previewCanvas");
+      const ctx = canvas.getContext("2d", { willReadFrequently: true });
+      const statusLabel = document.getElementById("statusLabel");
+      const exportGifBtn = document.getElementById("exportGifBtn");
+      const exportProgress = document.getElementById("exportProgress");
+      const exportProgressFill = document.getElementById("exportProgressFill");
+      const mdSnippet = document.getElementById("mdSnippet");
+      const toastEl = document.getElementById("toast");
+
+      let toastTimer = null;
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toastEl.classList.remove("show"), 2600);
+      }
+
+      const COLS = 54;
+      const ROWS = 42;
+      const RAMP_DARK = " .,:;i1tfLCG08@#MW%B@";
+      const RAMP_LIGHT = "@B%WM#@80GCLft1i;:,. ";
+      const GLITCH_CHARS = "01/|#%$@=+:*><";
+
+      let sampledLum = null;
+      let sampledRGB = null;
+      let sampledEdge = null;
+      let portraitCanvas = null; // 222x222 cropped square portrait for Face-ID reveal
+
+      // Generate a clean procedural sample portrait so the generator opens rich before upload
+      function createSamplePortrait() {
+        const c = document.createElement("canvas");
+        c.width = 256;
+        c.height = 256;
+        const g = c.getContext("2d");
+        g.fillStyle = "#0b101c";
+        g.fillRect(0, 0, 256, 256);
+        const rad = g.createRadialGradient(128, 108, 18, 128, 120, 120);
+        rad.addColorStop(0, "#dbeafe");
+        rad.addColorStop(0.55, "#64748b");
+        rad.addColorStop(1, "#0f172a");
+        g.fillStyle = rad;
+        // Head
+        g.beginPath();
+        g.ellipse(128, 104, 54, 68, 0, 0, Math.PI * 2);
+        g.fill();
+        // Shoulders
+        g.beginPath();
+        g.ellipse(128, 244, 106, 72, 0, Math.PI, Math.PI * 2);
+        g.fill();
+        // Stylish glasses
+        g.strokeStyle = "#020617";
+        g.lineWidth = 6;
+        g.beginPath();
+        g.arc(104, 102, 18, 0, Math.PI * 2);
+        g.arc(152, 102, 18, 0, Math.PI * 2);
+        g.moveTo(122, 102);
+        g.lineTo(134, 102);
+        g.stroke();
+        // Eyes
+        g.fillStyle = "#020617";
+        g.beginPath();
+        g.arc(104, 102, 4.5, 0, Math.PI * 2);
+        g.arc(152, 102, 4.5, 0, Math.PI * 2);
+        g.fill();
+        return c;
+      }
+
+      function sampleFromSource(img) {
+        const side = Math.min(img.width, img.height);
+        const sx = (img.width - side) / 2;
+        const sy = (img.height - side) / 2;
+
+        // Save 222x222 cropped square for Face-ID reveal
+        const pc = document.createElement("canvas");
+        pc.width = 222;
+        pc.height = 222;
+        pc.getContext("2d").drawImage(img, sx, sy, side, side, 0, 0, 222, 222);
+        portraitCanvas = pc;
+
+        // Sample COLS x ROWS for ASCII
+        const sc = document.createElement("canvas");
+        sc.width = COLS;
+        sc.height = ROWS;
+        const sctx = sc.getContext("2d", { willReadFrequently: true });
+        sctx.drawImage(img, sx, sy, side, side, 0, 0, COLS, ROWS);
+        const data = sctx.getImageData(0, 0, COLS, ROWS).data;
+
+        const raw = new Float32Array(COLS * ROWS);
+        const rgb = new Uint8ClampedArray(COLS * ROWS * 3);
+        for (let i = 0; i < COLS * ROWS; i++) {
+          const r = data[i * 4];
+          const g = data[i * 4 + 1];
+          const b = data[i * 4 + 2];
+          rgb[i * 3] = r;
+          rgb[i * 3 + 1] = g;
+          rgb[i * 3 + 2] = b;
+          raw[i] = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+        }
+        const sharp = new Float32Array(COLS * ROWS);
+        const edge = new Float32Array(COLS * ROWS);
+        for (let y = 0; y < ROWS; y++) {
+          for (let x = 0; x < COLS; x++) {
+            const idx = y * COLS + x;
+            const c = raw[idx];
+            const xm = Math.max(0, x - 1);
+            const xp = Math.min(COLS - 1, x + 1);
+            const ym = Math.max(0, y - 1);
+            const yp = Math.min(ROWS - 1, y + 1);
+            const avg = (raw[ym * COLS + x] + raw[yp * COLS + x] + raw[y * COLS + xm] + raw[y * COLS + xp]) * 0.25;
+            let v = c + (c - avg) * 0.85;
+            sharp[idx] = Math.max(0, Math.min(1, (v - 0.5) * 1.28 + 0.5));
+            const gx = raw[y * COLS + xp] - raw[y * COLS + xm];
+            const gy = raw[yp * COLS + x] - raw[ym * COLS + x];
+            edge[idx] = Math.min(1, Math.hypot(gx, gy) * 3.0);
+          }
+        }
+        sampledLum = sharp;
+        sampledRGB = rgb;
+        sampledEdge = edge;
+      }
+
+      sampleFromSource(createSamplePortrait());
+
+      function getConfig() {
+        return {
+          name: document.getElementById("inName").value.trim() || "Your Name",
+          handle: document.getElementById("inHandle").value.trim() || "@username",
+          badge: document.getElementById("inBadge").value.trim() || "● Open to Work",
+          bio1: document.getElementById("inBio1").value.trim() || "",
+          bio2: document.getElementById("inBio2").value.trim() || "",
+          kpis: [
+            { v: document.getElementById("kpi1v").value.trim() || "0", l: document.getElementById("kpi1l").value.trim() || "Repos" },
+            { v: document.getElementById("kpi2v").value.trim() || "v1.0", l: document.getElementById("kpi2l").value.trim() || "Release" },
+            { v: document.getElementById("kpi3v").value.trim() || "0", l: document.getElementById("kpi3l").value.trim() || "Followers" },
+          ],
+          theme: document.getElementById("selTheme").value,
+          fx: document.getElementById("selFx").value,
+          dir: document.getElementById("selDir").value,
+          reveal: document.getElementById("selReveal").value,
+          primary: document.getElementById("colPrimary").value,
+          secondary: document.getElementById("colSecondary").value,
+        };
+      }
+
+      function updateSnippet() {
+        const cfg = getConfig();
+        const cleanHandle = cfg.handle.replace(/^@/, "");
+        mdSnippet.value = `<div align="center">
+  <a href="https://github.com/${cleanHandle}">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.gif" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.gif" />
+      <img alt="${cfg.name} Glitch ASCII Profile" src="./assets/hero-dark.gif" width="100%" />
+    </picture>
+  </a>
+</div>`;
+      }
+      updateSnippet();
+
+      document.querySelectorAll("input, select").forEach((el) => {
+        el.addEventListener("input", updateSnippet);
+        el.addEventListener("change", updateSnippet);
+      });
+
+      document.getElementById("presetRow").addEventListener("click", (e) => {
+        const btn = e.target.closest(".pill");
+        if (!btn) return;
+        document.querySelectorAll("#presetRow .pill").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById("colPrimary").value = btn.dataset.p;
+        document.getElementById("colSecondary").value = btn.dataset.s;
+        updateSnippet();
+      });
+
+      document.getElementById("photoInput").addEventListener("change", (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const url = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+          sampleFromSource(img);
+          document.getElementById("photoStatus").textContent = `Loaded: ${file.name}`;
+          showToast("✓ Photo loaded into ASCII generator!");
+        };
+        img.src = url;
+      });
+
+      document.getElementById("copyMdBtn").addEventListener("click", () => {
+        const txt = mdSnippet.value;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(txt).then(() => showToast("✓ README Markdown copied!"));
+        } else {
+          mdSnippet.select();
+          document.execCommand("copy");
+          showToast("✓ README Markdown copied!");
+        }
+      });
+
+      function roundRectPath(c, x, y, w, h, r) {
+        c.beginPath();
+        c.moveTo(x + r, y);
+        c.lineTo(x + w - r, y);
+        c.quadraticCurveTo(x + w, y, x + w, y + r);
+        c.lineTo(x + w, y + h - r);
+        c.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+        c.lineTo(x + r, y + h);
+        c.quadraticCurveTo(x, y + h, x, y + h - r);
+        c.lineTo(x, y + r);
+        c.quadraticCurveTo(x, y, x + r, y);
+        c.closePath();
+      }
+
+      // Render a single deterministic frame (fi in [0..totalFrames-1]) to target 900x304 canvas
+      function renderHeroFrame(targetCtx, fi, totalFrames, cfg) {
+        const W = 900;
+        const H = 304;
+        const isLight = cfg.theme === "light";
+        const bg = isLight ? "#f1f5fb" : "#05070d";
+        const card = isLight ? "#ffffff" : "#0b101c";
+        const sub = isLight ? "#f1f5f9" : "#060912";
+        const border = isLight ? "#cbd5e1" : "#1e293b";
+        const textStrong = isLight ? "#020617" : "#ffffff";
+        const textBody = isLight ? "#334155" : "#cbd5e1";
+        const muted = isLight ? "#64748b" : "#94a3b8";
+        const asciiBg = isLight ? "#f8fafd" : "#05070e";
+        const blue = cfg.primary;
+        const red = cfg.secondary;
+
+        targetCtx.fillStyle = bg;
+        targetCtx.fillRect(0, 0, W, H);
+
+        // Ambient glows
+        const g1 = targetCtx.createRadialGradient(90, 40, 10, 90, 40, 260);
+        g1.addColorStop(0, blue + (isLight ? "22" : "30"));
+        g1.addColorStop(1, "transparent");
+        targetCtx.fillStyle = g1;
+        targetCtx.fillRect(0, 0, W, H);
+
+        const g2 = targetCtx.createRadialGradient(820, 60, 10, 820, 60, 260);
+        g2.addColorStop(0, red + (isLight ? "20" : "30"));
+        g2.addColorStop(1, "transparent");
+        targetCtx.fillStyle = g2;
+        targetCtx.fillRect(0, 0, W, H);
+
+        // Left Hero Bento Card
+        roundRectPath(targetCtx, 14, 14, 602, 276, 16);
+        targetCtx.fillStyle = card;
+        targetCtx.fill();
+        targetCtx.strokeStyle = border;
+        targetCtx.lineWidth = 1.2;
+        targetCtx.stroke();
+
+        targetCtx.font = "700 11px 'JetBrains Mono', monospace";
+        targetCtx.textAlign = "left";
+        targetCtx.textBaseline = "alphabetic";
+        targetCtx.fillStyle = blue;
+        targetCtx.fillText("// DEVELOPER PROFILE", 36, 40);
+        targetCtx.textAlign = "right";
+        targetCtx.fillStyle = red;
+        targetCtx.fillText(cfg.dir === "vertical" ? "VERTICAL CHROMATIC GLITCH" : "HORIZONTAL CHROMATIC GLITCH", 594, 40);
+        targetCtx.textAlign = "left";
+
+        // Reveal timeline
+        const isGlitchIn = cfg.reveal === "auto" && (fi === 16 || fi === 17);
+        const isRevealed = cfg.reveal === "auto" && (fi >= 18 && fi <= 22);
+        const isGlitchOut = cfg.reveal === "auto" && fi === 23;
+
+        // Glitch Title
+        let shift = (isGlitchIn || isGlitchOut) ? (fi % 2 === 0 ? 5.5 : -5.5) : (fi % 6 === 3 ? 4 : 2.5);
+        const dxB = cfg.dir === "horizontal" ? -shift : 0;
+        const dyB = cfg.dir === "vertical" ? -shift : 0;
+        const dxR = cfg.dir === "horizontal" ? shift : 0;
+        const dyR = cfg.dir === "vertical" ? shift : 0;
+
+        targetCtx.font = "700 44px 'Space Grotesk', sans-serif";
+        targetCtx.fillStyle = blue;
+        targetCtx.fillText(cfg.name, 36 + dxB, 98 + dyB);
+        targetCtx.fillStyle = red;
+        targetCtx.fillText(cfg.name, 36 + dxR, 98 + dyR);
+        targetCtx.fillStyle = textStrong;
+        targetCtx.fillText(cfg.name, 36, 98);
+
+        // Handle + Status Badge
+        targetCtx.font = "700 13.5px 'JetBrains Mono', monospace";
+        targetCtx.fillStyle = blue;
+        targetCtx.fillText(cfg.handle, 36, 128);
+        const hw = targetCtx.measureText(cfg.handle).width;
+        const bx = 50 + hw;
+        targetCtx.font = "700 10.5px 'JetBrains Mono', monospace";
+        const bw = Math.min(340, targetCtx.measureText(cfg.badge).width + 24);
+        roundRectPath(targetCtx, bx, 112, bw, 22, 11);
+        targetCtx.fillStyle = red + "22";
+        targetCtx.fill();
+        targetCtx.strokeStyle = red + "88";
+        targetCtx.lineWidth = 1;
+        targetCtx.stroke();
+        targetCtx.fillStyle = red;
+        targetCtx.fillText(cfg.badge, bx + 12, 127);
+
+        // Bio
+        targetCtx.font = "400 13px 'Inter', sans-serif";
+        targetCtx.fillStyle = textBody;
+        targetCtx.fillText(cfg.bio1, 36, 160);
+        targetCtx.fillText(cfg.bio2, 36, 180);
+
+        // KPI Boxes
+        const kpiColors = [blue, textStrong, red];
+        cfg.kpis.forEach((k, idx) => {
+          const kx = 36 + idx * 190;
+          roundRectPath(targetCtx, kx, 206, 178, 68, 12);
+          targetCtx.fillStyle = sub;
+          targetCtx.fill();
+          targetCtx.strokeStyle = border;
+          targetCtx.stroke();
+
+          targetCtx.font = "700 23px 'Space Grotesk', sans-serif";
+          targetCtx.fillStyle = kpiColors[idx];
+          targetCtx.fillText(k.v, kx + 15, 238);
+          targetCtx.font = "400 11px 'Inter', sans-serif";
+          targetCtx.fillStyle = muted;
+          targetCtx.fillText(k.l, kx + 15, 258);
+        });
+
+        // Right 1:1 ASCII Identity Card
+        roundRectPath(targetCtx, 632, 14, 254, 276, 16);
+        targetCtx.fillStyle = card;
+        targetCtx.fill();
+        targetCtx.strokeStyle = border;
+        targetCtx.stroke();
+
+        targetCtx.font = "700 10.5px 'JetBrains Mono', monospace";
+        targetCtx.fillStyle = blue;
+        targetCtx.fillText("// ASCII IDENTITY", 648, 36);
+        targetCtx.textAlign = "right";
+        targetCtx.fillStyle = red;
+        targetCtx.fillText(cfg.fx === "slice" ? "SLICE TEAR" : (cfg.fx === "rgb" ? "RGB SPLIT" : "CYBER SCAN"), 870, 36);
+        targetCtx.textAlign = "left";
+
+        // 1:1 Square Viewport (648, 48, 222x222)
+        const AX = 648, AY = 48, ASIZE = 222;
+        targetCtx.save();
+        roundRectPath(targetCtx, AX, AY, ASIZE, ASIZE, 14);
+        targetCtx.clip();
+
+        targetCtx.fillStyle = asciiBg;
+        targetCtx.fillRect(AX, AY, ASIZE, ASIZE);
+
+        if (sampledLum && sampledRGB) {
+          const cellW = ASIZE / COLS;
+          const cellH = ASIZE / ROWS;
+          const ramp = isLight ? RAMP_LIGHT : RAMP_DARK;
+          const scanRow = ((fi % 16) / 16) * ROWS;
+
+          targetCtx.font = "700 5.5px 'JetBrains Mono', monospace";
+          targetCtx.textAlign = "center";
+          targetCtx.textBaseline = "middle";
+
+          for (let r = 0; r < ROWS; r++) {
+            const inScan = cfg.fx === "scan" && !isRevealed && Math.abs(r - scanRow) < 2.6;
+            for (let c = 0; c < COLS; c++) {
+              const nx = (c / COLS - 0.5) / 0.21;
+              const ny = (r / ROWS - 0.41) / 0.27;
+              const doCensor = cfg.reveal !== "clean" && !isRevealed && (nx * nx + ny * ny) < 1.0;
+
+              const sr = doCensor ? Math.min(ROWS - 1, Math.floor(r / 2) * 2) : r;
+              const sc = doCensor ? Math.min(COLS - 1, Math.floor(c / 2) * 2) : c;
+              const idxCell = sr * COLS + sc;
+              const rawL = sampledLum[idxCell];
+              const ev = sampledEdge[idxCell] * (doCensor ? 0.45 : 1.0);
+
+              if (isLight && rawL > 0.90 && ev < 0.14 && !inScan) continue;
+
+              const adjL = isLight ? Math.max(0, Math.min(1, Math.pow(rawL, 1.38) - ev * 0.22)) : rawL;
+              const ri = Math.max(0, Math.min(ramp.length - 1, Math.floor(adjL * (ramp.length - 1))));
+              let ch = ramp[ri];
+              if (ch === " " && !inScan) continue;
+
+              if (doCensor && (c + r) % 3 === 0) {
+                ch = GLITCH_CHARS[(c * 7 + r * 13 + fi * 3) % GLITCH_CHARS.length];
+              }
+
+              let colShiftY = 0;
+              if (cfg.fx === "slice" && ((c + fi * 3) % 13 < 3)) {
+                colShiftY = ((c % 2 === 0) ? -3 : 3);
+              }
+
+              const px = AX + (c + 0.5) * cellW;
+              const py = AY + (r + 0.5) * cellH + colShiftY;
+
+              if (inScan || isGlitchIn || isGlitchOut || cfg.fx === "rgb") {
+                targetCtx.fillStyle = blue;
+                targetCtx.fillText(ch, px, py - 1.5);
+                targetCtx.fillStyle = red;
+                targetCtx.fillText(ch, px, py + 1.5);
+              }
+
+              if (inScan) {
+                targetCtx.fillStyle = r < scanRow ? blue : red;
+              } else {
+                const pr = sampledRGB[idxCell * 3];
+                const pg = sampledRGB[idxCell * 3 + 1];
+                const pb = sampledRGB[idxCell * 3 + 2];
+                if (isLight) {
+                  const scv = 0.26 + rawL * 0.30;
+                  targetCtx.fillStyle = `rgb(${Math.max(8, Math.round(pr * scv))},${Math.max(12, Math.round(pg * scv))},${Math.max(20, Math.round(pb * (scv + 0.05)))})`;
+                } else {
+                  targetCtx.fillStyle = `rgb(${Math.min(255, Math.round(pr * 1.12 + 16))},${Math.min(255, Math.round(pg * 1.15 + 20))},${Math.min(255, Math.round(pb * 1.22 + 28))})`;
+                }
+              }
+              targetCtx.fillText(ch, px, py);
+            }
+          }
+
+          // Cyber Scan beam
+          if (cfg.fx === "scan" && !isRevealed) {
+            const by = AY + (scanRow / ROWS) * ASIZE;
+            const bgGrad = targetCtx.createLinearGradient(0, by - 14, 0, by + 14);
+            bgGrad.addColorStop(0, "transparent");
+            bgGrad.addColorStop(0.45, blue + "44");
+            bgGrad.addColorStop(0.55, red + "44");
+            bgGrad.addColorStop(1, "transparent");
+            targetCtx.fillStyle = bgGrad;
+            targetCtx.fillRect(AX, by - 14, ASIZE, 28);
+          }
+
+          // Real Face-ID Reveal (oval face mask only)
+          if (portraitCanvas && (isRevealed || isGlitchIn || isGlitchOut)) {
+            targetCtx.save();
+            targetCtx.beginPath();
+            targetCtx.ellipse(AX + ASIZE * 0.5, AY + ASIZE * 0.41, ASIZE * 0.31, ASIZE * 0.38, 0, 0, Math.PI * 2);
+            targetCtx.clip();
+            targetCtx.globalAlpha = isRevealed ? 0.96 : 0.72;
+            const jitterY = (isGlitchIn || isGlitchOut) ? (fi % 2 === 0 ? -5 : 5) : 0;
+            targetCtx.drawImage(portraitCanvas, AX, AY + jitterY, ASIZE, ASIZE);
+            targetCtx.restore();
+          }
+        }
+
+        // HUD Tag
+        const hudTxt = isRevealed ? "FACE ID · UNLOCKED" : (cfg.reveal === "clean" ? "ASCII · LIVE" : (isLight ? "REDACTED · LIGHT" : "REDACTED · DARK"));
+        targetCtx.font = "700 9.5px 'JetBrains Mono', monospace";
+        targetCtx.textAlign = "left";
+        targetCtx.textBaseline = "alphabetic";
+        const hudW = targetCtx.measureText(hudTxt).width + 18;
+        roundRectPath(targetCtx, AX + 9, AY + ASIZE - 26, hudW, 19, 6);
+        targetCtx.fillStyle = "rgba(5, 8, 17, 0.85)";
+        targetCtx.fill();
+        targetCtx.strokeStyle = isRevealed ? red : blue;
+        targetCtx.lineWidth = 1;
+        targetCtx.stroke();
+        targetCtx.fillStyle = "#f8fafc";
+        targetCtx.fillText(hudTxt, AX + 18, AY + ASIZE - 13);
+
+        targetCtx.restore();
+
+        // Outer 1:1 border
+        roundRectPath(targetCtx, AX, AY, ASIZE, ASIZE, 14);
+        targetCtx.strokeStyle = isRevealed ? red : blue;
+        targetCtx.lineWidth = 1.4;
+        targetCtx.stroke();
+      }
+
+      // Live Preview Loop
+      let liveTick = 0;
+      let isExporting = false;
+      function loop() {
+        if (!isExporting) {
+          const fi = Math.floor(liveTick / 7) % 24;
+          renderHeroFrame(ctx, fi, 24, getConfig());
+          liveTick += 1;
+        }
+        requestAnimationFrame(loop);
+      }
+      requestAnimationFrame(loop);
+
+      // ================================================================
+      // ZERO-DEPENDENCY PURE JS GIF89a + LZW ANIMATED ENCODER
+      // ================================================================
+      function hexToRgb(hex) {
+        const h = hex.replace("#", "");
+        return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
+      }
+
+      function buildPalette(cfg) {
+        // 216 web-safe 6x6x6 RGB cube + 32 grayscale + 8 exact theme/accent colors = 256 colors
+        const pal = [];
+        for (let r = 0; r < 6; r++) {
+          for (let g = 0; g < 6; g++) {
+            for (let b = 0; b < 6; b++) {
+              pal.push([Math.round(r * 51), Math.round(g * 51), Math.round(b * 51)]);
+            }
+          }
+        }
+        for (let i = 0; i < 32; i++) {
+          const v = Math.round((i / 31) * 255);
+          pal.push([v, v, v]);
+        }
+        const specials = [
+          hexToRgb(cfg.primary),
+          hexToRgb(cfg.secondary),
+          [5, 7, 13],
+          [11, 16, 28],
+          [241, 245, 251],
+          [255, 255, 255],
+          [15, 23, 42],
+          [148, 163, 184],
+        ];
+        specials.forEach((c) => pal.push(c));
+        return pal;
+      }
+
+      function quantizeFrame(rgba, pal) {
+        const n = rgba.length / 4;
+        const out = new Uint8Array(n);
+        // Fast O(1) mapping with special exact match check for top accents
+        for (let i = 0; i < n; i++) {
+          const r = rgba[i * 4];
+          const g = rgba[i * 4 + 1];
+          const b = rgba[i * 4 + 2];
+          // Check special 8 exact palette entries first
+          let best = -1;
+          let bestD = 320;
+          for (let s = 248; s < 256; s++) {
+            const dr = r - pal[s][0];
+            const dg = g - pal[s][1];
+            const db = b - pal[s][2];
+            const d = dr * dr + dg * dg + db * db;
+            if (d < bestD) {
+              bestD = d;
+              best = s;
+            }
+          }
+          if (best !== -1) {
+            out[i] = best;
+          } else if (Math.abs(r - g) < 10 && Math.abs(g - b) < 10) {
+            const gi = Math.round(((r + g + b) / 3) * 31 / 255);
+            out[i] = 216 + gi;
+          } else {
+            const ri = Math.round(r / 51);
+            const gi = Math.round(g / 51);
+            const bi = Math.round(b / 51);
+            out[i] = ri * 36 + gi * 6 + bi;
+          }
+        }
+        return out;
+      }
+
+      function lzwEncode(indices, minCodeSize) {
+        const clearCode = 1 << minCodeSize;
+        const eoiCode = clearCode + 1;
+        const outBytes = [];
+        let bitBuf = 0;
+        let bitCount = 0;
+
+        function writeCode(code, size) {
+          bitBuf |= (code << bitCount);
+          bitCount += size;
+          while (bitCount >= 8) {
+            outBytes.push(bitBuf & 0xff);
+            bitBuf >>= 8;
+            bitCount -= 8;
+          }
+        }
+
+        let codeSize = minCodeSize + 1;
+        let nextCode = eoiCode + 1;
+        let dict = new Map();
+        writeCode(clearCode, codeSize);
+
+        let prefix = indices[0];
+        for (let i = 1; i < indices.length; i++) {
+          const k = indices[i];
+          const key = (prefix << 8) | k;
+          const found = dict.get(key);
+          if (found !== undefined) {
+            prefix = found;
+          } else {
+            writeCode(prefix, codeSize);
+            if (nextCode < 4096) {
+              dict.set(key, nextCode);
+              if (nextCode === (1 << codeSize) && codeSize < 12) {
+                codeSize += 1;
+              }
+              nextCode += 1;
+            } else {
+              writeCode(clearCode, codeSize);
+              dict = new Map();
+              codeSize = minCodeSize + 1;
+              nextCode = eoiCode + 1;
+            }
+            prefix = k;
+          }
+        }
+        writeCode(prefix, codeSize);
+        writeCode(eoiCode, codeSize);
+        if (bitCount > 0) outBytes.push(bitBuf & 0xff);
+        return outBytes;
+      }
+
+      function encodeAnimatedGif(width, height, indexedFrames, delaysCs, pal) {
+        const bytes = [];
+        function pushStr(str) {
+          for (let i = 0; i < str.length; i++) bytes.push(str.charCodeAt(i));
+        }
+        function pushU16(v) {
+          bytes.push(v & 0xff, (v >> 8) & 0xff);
+        }
+
+        // GIF89a Header
+        pushStr("GIF89a");
+        pushU16(width);
+        pushU16(height);
+        bytes.push(0xf7, 0x00, 0x00); // Global color table (256 colors)
+
+        // Global Color Table (256 * 3 bytes)
+        for (let i = 0; i < 256; i++) {
+          const c = pal[i] || [0, 0, 0];
+          bytes.push(c[0], c[1], c[2]);
+        }
+
+        // Netscape 2.0 Infinite Loop Application Extension
+        bytes.push(0x21, 0xff, 0x0b);
+        pushStr("NETSCAPE2.0");
+        bytes.push(0x03, 0x01, 0x00, 0x00, 0x00);
+
+        for (let f = 0; f < indexedFrames.length; f++) {
+          // Graphic Control Extension
+          bytes.push(0x21, 0xf9, 0x04, 0x04);
+          pushU16(delaysCs[f]);
+          bytes.push(0x00, 0x00);
+
+          // Image Descriptor
+          bytes.push(0x2c);
+          pushU16(0);
+          pushU16(0);
+          pushU16(width);
+          pushU16(height);
+          bytes.push(0x00);
+
+          // LZW Image Data
+          const minCodeSize = 8;
+          bytes.push(minCodeSize);
+          const lzw = lzwEncode(indexedFrames[f], minCodeSize);
+          for (let pos = 0; pos < lzw.length; pos += 255) {
+            const chunkLen = Math.min(255, lzw.length - pos);
+            bytes.push(chunkLen);
+            for (let j = 0; j < chunkLen; j++) {
+              bytes.push(lzw[pos + j]);
+            }
+          }
+          bytes.push(0x00);
+        }
+
+        bytes.push(0x3b); // Trailer
+        return new Uint8Array(bytes);
+      }
+
+      exportGifBtn.addEventListener("click", async () => {
+        if (isExporting) return;
+        isExporting = true;
+        exportGifBtn.disabled = true;
+        exportProgress.classList.add("active");
+        exportProgressFill.style.width = "4%";
+        statusLabel.textContent = "RENDERING 24 GIF FRAMES...";
+
+        const cfg = getConfig();
+        const TOTAL = 24;
+        const pal = buildPalette(cfg);
+        const indexedFrames = [];
+        const delaysCs = [];
+
+        const off = document.createElement("canvas");
+        off.width = 900;
+        off.height = 304;
+        const octx = off.getContext("2d", { willReadFrequently: true });
+
+        for (let fi = 0; fi < TOTAL; fi++) {
+          renderHeroFrame(octx, fi, TOTAL, cfg);
+          const rgba = octx.getImageData(0, 0, 900, 304).data;
+          indexedFrames.push(quantizeFrame(rgba, pal));
+          const isReveal = cfg.reveal === "auto" && (fi >= 18 && fi <= 22);
+          delaysCs.push(isReveal ? 22 : 11);
+          exportProgressFill.style.width = `${Math.round(((fi + 1) / TOTAL) * 85)}%`;
+          await new Promise((r) => setTimeout(r, 8));
+        }
+
+        statusLabel.textContent = "ENCODING GIF89a...";
+        await new Promise((r) => setTimeout(r, 20));
+        const gifBytes = encodeAnimatedGif(900, 304, indexedFrames, delaysCs, pal);
+        exportProgressFill.style.width = "100%";
+
+        const blob = new Blob([gifBytes], { type: "image/gif" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = cfg.theme === "light" ? "hero-light.gif" : "hero-dark.gif";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 5000);
+
+        isExporting = false;
+        exportGifBtn.disabled = false;
+        statusLabel.textContent = "READY · 60 FPS LIVE";
+        setTimeout(() => {
+          exportProgress.classList.remove("active");
+          exportProgressFill.style.width = "0%";
+        }, 900);
+        showToast(`✓ Downloaded ${a.download} (${Math.round(gifBytes.length / 1024)} KB)`);
+      });
+    })();
+  </script>
+</body>
+</html>
