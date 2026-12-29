@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="310" viewBox="0 0 900 310" fill="none">
+  <defs>
+    <linearGradient id="accentGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0066ee"/>
+      <stop offset="100%" stop-color="#e11d48"/>
+    </linearGradient>
+    <linearGradient id="scanBeam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0066ee" stop-opacity="0"/>
+      <stop offset="45%" stop-color="#0066ee" stop-opacity="0.34"/>
+      <stop offset="55%" stop-color="#e11d48" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#e11d48" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="asciiClip">
+      <rect x="652" y="42" width="218" height="218" rx="14"/>
+    </clipPath>
+    <style>
+      @keyframes vGlitchBlue {
+        0%, 74%, 100% { transform: translateY(-2.5px); }
+        78% { transform: translateY(-6px); }
+        84% { transform: translateY(3px); }
+        90% { transform: translateY(-4px); }
+      }
+      @keyframes vGlitchRed {
+        0%, 70%, 100% { transform: translateY(2.5px); }
+        75% { transform: translateY(6px); }
+        82% { transform: translateY(-3px); }
+        89% { transform: translateY(4px); }
+      }
+      @keyframes cyberScan {
+        0% { transform: translateY(0px); }
+        100% { transform: translateY(220px); }
+      }
+      .g-blue { animation: vGlitchBlue 2.6s infinite steps(2, end); }
+      .g-red { animation: vGlitchRed 2.1s infinite steps(2, end); }
+      .scan-bar { animation: cyberScan 2.8s linear infinite; }
+    </style>
+  </defs>
+
+  <rect width="900" height="310" rx="20" fill="#f1f5fb"/>
+  <!-- Left Hero Bento Card -->
+  <rect x="14" y="14" width="604" height="282" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="36" y="42" font-family="JetBrains Mono, Consolas, monospace" font-size="11" font-weight="700" fill="#0066ee">// DEVELOPER PROFILE</text>
+  <text x="415" y="42" font-family="JetBrains Mono, Consolas, monospace" font-size="11" font-weight="700" fill="#e11d48">BLUE × RED VERTICAL GLITCH</text>
+
+  <!-- Vertical Chromatic Glitch Name -->
+  <text x="36" y="102" class="g-blue" font-family="Space Grotesk, Segoe UI, sans-serif" font-size="46" font-weight="800" fill="#0066ee" opacity="0.88">Taha Arefi</text>
+  <text x="36" y="102" class="g-red" font-family="Space Grotesk, Segoe UI, sans-serif" font-size="46" font-weight="800" fill="#e11d48" opacity="0.88">Taha Arefi</text>
+  <text x="36" y="102" font-family="Space Grotesk, Segoe UI, sans-serif" font-size="46" font-weight="800" fill="#020617">Taha Arefi</text>
+
+  <text x="36" y="130" font-family="JetBrains Mono, Consolas, monospace" font-size="13.5" font-weight="700" fill="#0066ee">@thaarfknight-star</text>
+  <rect x="198" y="114" width="234" height="22" rx="11" fill="#e11d48" fill-opacity="0.14" stroke="#e11d48" stroke-opacity="0.45"/>
+  <text x="212" y="129" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" font-weight="700" fill="#e11d48">● Open to Freelance (Remote)</text>
+
+  <text x="36" y="160" font-family="Inter, Segoe UI, sans-serif" font-size="13" fill="#334155">Software &amp; Web Developer at Imen Ara Sorena · Streamer on Kick (@TahdiGg)</text>
+  <text x="36" y="180" font-family="Inter, Segoe UI, sans-serif" font-size="13" fill="#334155">Building fast native Rust + Tauri v2 desktop apps, offline AI &amp; modern web UI.</text>
+
+  <!-- KPI Row -->
+  <rect x="36" y="204" width="174" height="68" rx="12" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="52" y="236" font-family="Space Grotesk, Segoe UI, sans-serif" font-size="24" font-weight="800" fill="#0066ee">10</text>
+  <text x="52" y="256" font-family="Inter, Segoe UI, sans-serif" font-size="11.5" fill="#64748b">Public Repos</text>
+
+  <rect x="224" y="204" width="174" height="68" rx="12" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="240" y="236" font-family="Space Grotesk, Segoe UI, sans-serif" font-size="24" font-weight="800" fill="url(#accentGrad)">v1.35.0</text>
+  <text x="240" y="256" font-family="Inter, Segoe UI, sans-serif" font-size="11.5" fill="#64748b">Latest Nodera</text>
+
+  <rect x="412" y="204" width="182" height="68" rx="12" fill="#f1f5f9" stroke="#cbd5e1"/>
+  <text x="428" y="236" font-family="Space Grotesk, Segoe UI, sans-serif" font-size="24" font-weight="800" fill="#e11d48">1</text>
+  <text x="428" y="256" font-family="Inter, Segoe UI, sans-serif" font-size="11.5" fill="#64748b">GitHub Followers · Click for Live</text>
+
+  <!-- Right 1:1 Censored ASCII Identity Card -->
+  <rect x="632" y="14" width="254" height="282" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="652" y="34" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0066ee">// ASCII IDENTITY</text>
+  <text x="790" y="34" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" font-weight="700" fill="#e11d48">CYBER SCAN</text>
+
+  <rect x="652" y="42" width="218" height="218" rx="14" fill="#f1f5f9" stroke="#0066ee" stroke-opacity="0.55" stroke-width="1.4"/>
+  <g clip-path="url(#asciiClip)">
+    <text x="688" y="56.0" font-family="JetBrains Mono, Consolas, monospace" font-size="7.2" font-weight="700" fill="#1e293b" xml:space="preserve">                      ;i11i                :</text>
+    <text x="688" y="64.2" font-family="JetBrains Mono, Consolas, monospace" font-size="7.2" font-weight="700" fill="#1e293b" xml:space="preserve">                 ;fG@#W%BB%Mf              :</text>
+    <text x="688" y="72.4" font-family="JetBrains Mono, Consolas, monospace" font-size="7.2" font-weight="700" fill="#1e293b" xml:space="preserve">               ;8WBBBBB@@@@@BG             :</text>
+    <text x="688" y="80.6" font-family="JetBrains Mono, Consolas, monospace" font-size="7.2" font-weight="700" fill="#1e293b" xml:space="preserve">              fWBBBB%WWWWW%BB%G1           :</text>
+    <text x="688" y="88.8" font-family="JetBrains Mono, Consolas, monospace" font-size="7.2" font-weight="700" fill="#1e293b" xml:space="preserve">             G@@BW#8:0G|0GG8#B@M;         ::</text>
+    <text x="688" y="97.0" font-family="JetBrains Mono, Consolas, monospace" font-size="7.2" font-weight="700" fill="#1e293b" xml:space="preserve">            ;BB%#B#/00+G0/GG8W@@L        :::</text>
+    <text x="688" y="105.2" font-family="JetBrains Mono, Consolas, monospace" font-size="7.2" font-weight="700" fill="#1e293b" xml:space="preserve">            G@%fff=ff1ff=fC10@@@C         ::</text>
+    <text x="688" y="113.4" font-family="JetBrains Mono, Consolas, monospace" font-size="7.2" font-weight="700" fill="#1e293b" xml:space="preserve">            0@#%f0ff@ff0ff@C00@B;       : ::</text>
+    <text x="688" y="121.6" font-family="JetBrains Mono, Consolas, monospace" font-size="7.2" font-weight="700" fill="#1e293b" xml:space="preserve">            ;B%%$MW&lt;%%$MB&lt;WW$W@M        ::::</text>
+    <text x="688" y="129.8" font-family="JetBrains Mono, Consolas, monospace" font-size="7.2" font-weight="700" fill="#1e293b" xml:space="preserve">            iW%&gt;MM%W%&gt;MM%BW&gt;WW%i       ::;;;</text>
+    <text x="688" y="138.0" font-family="JetBrains Mono, Consolas, monospace" font-size="7.2" font-weight="700" fill="#1e293b" xml:space="preserve">            CC#Gt*ff#0t*###8@*%%      :::::;</text>
+    <text x="688" y="146.2" font-family="JetBrains Mono, Consolas, monospace" font-size="7.2" font-weight="700" fill="#1e293b" xml:space="preserve">::          1:GG|tf:00|t#:88|@%:    ::::;;;;</text>
+    <text x="688" y="154.4" font-family="JetBrains Mono, Consolas, monospace" font-size="7.2" font-weight="700" fill="#1e293b" xml:space="preserve">::::        iiC+CC/G#+##/W8+88/M : :::;;;;;;</text>
+    <text x="688" y="162.6" font-family="JetBrains Mono, Consolas, monospace" font-size="7.2" font-weight="700" fill="#1e293b" xml:space="preserve">:::::       :#1CC=GG1##=WW188=M:  ::::;;;;;;</text>
+    <text x="688" y="170.8" font-family="JetBrains Mono, Consolas, monospace" font-size="7.2" font-weight="700" fill="#1e293b" xml:space="preserve">:::::      : G%%0@8@000M@@880WC :::::;;;;;;;</text>
+    <text x="688" y="179.0" font-family="JetBrains Mono, Consolas, monospace" font-size="7.2" font-weight="700" fill="#1e293b" xml:space="preserve">:::::::  :::::#$@@&lt;80$MM&lt;@8$WW ;::;;;;;;;;;;</text>
+    <text x="688" y="187.2" font-family="JetBrains Mono, Consolas, monospace" font-size="7.2" font-weight="700" fill="#1e293b" xml:space="preserve">;;:::::::::;; fB%%MM&gt;8@%WW&gt;BB1 ;;;;;;;;;;;;;</text>
+    <text x="688" y="195.4" font-family="JetBrains Mono, Consolas, monospace" font-size="7.2" font-weight="700" fill="#1e293b" xml:space="preserve">;;;:::;;;;;;; i#%BB#88*@W#BBMfi;;;;;;;;;;;;;</text>
+    <text x="688" y="203.6" font-family="JetBrains Mono, Consolas, monospace" font-size="7.2" font-weight="700" fill="#1e293b" xml:space="preserve">;;;;;;;        CMW%BB%BBBB%%Gtf1i;;;;;;;;;;i</text>
+    <text x="688" y="211.8" font-family="JetBrains Mono, Consolas, monospace" font-size="7.2" font-weight="700" fill="#1e293b" xml:space="preserve">;;:            ;8#@MWWWWMMW#t;11t1i;;::;;;ii</text>
+    <text x="688" y="220.0" font-family="JetBrains Mono, Consolas, monospace" font-size="7.2" font-weight="700" fill="#1e293b" xml:space="preserve">              ; 1@@008888MMt 11;;i;;;;:::;;;</text>
+    <text x="688" y="228.2" font-family="JetBrains Mono, Consolas, monospace" font-size="7.2" font-weight="700" fill="#1e293b" xml:space="preserve">            ;fCf:1C88008@01it0Gf1;i;;:;   : </text>
+    <text x="688" y="236.4" font-family="JetBrains Mono, Consolas, monospace" font-size="7.2" font-weight="700" fill="#1e293b" xml:space="preserve">           1ft1t1i:1G@88L tGGftffti::;:   ; </text>
+    <text x="688" y="244.6" font-family="JetBrains Mono, Consolas, monospace" font-size="7.2" font-weight="700" fill="#1e293b" xml:space="preserve">                ;i11:L8f1fft1ii;;;;::;:  ;; </text>
+    <text x="688" y="252.8" font-family="JetBrains Mono, Consolas, monospace" font-size="7.2" font-weight="700" fill="#1e293b" xml:space="preserve">                   ;: 1i1i;;;;;;;:::;:   i; </text>
+    <text x="688" y="261.0" font-family="JetBrains Mono, Consolas, monospace" font-size="7.2" font-weight="700" fill="#1e293b" xml:space="preserve">                     ;i  ::;;;::   ::   :i:;</text>
+    <rect class="scan-bar" x="652" y="20" width="218" height="32" fill="url(#scanBeam)"/>
+  </g>
+  <rect x="662" y="234" width="118" height="19" rx="6" fill="#050811" fill-opacity="0.82" stroke="#0066ee" stroke-opacity="0.5"/>
+  <text x="670" y="247" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="700" fill="#f8fafc">REDACTED · LIGHT</text>
+  <text x="652" y="281" font-family="JetBrains Mono, Consolas, monospace" font-size="10" font-weight="700" fill="#64748b">↗ Click card for Live Hover Face-ID</text>
+</svg>

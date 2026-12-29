@@ -1,4 +1,4 @@
-name: Refresh Notera Profile SVGs
+name: Refresh Chromatic Glitch Profile SVGs
 
 on:
   schedule:
@@ -18,7 +18,7 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Generate live Notera Dark Edition SVGs
+      - name: Generate live Light & Dark Chromatic Glitch SVGs
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_PROFILE_OWNER: thaarfknight-star
@@ -33,5 +33,5 @@ jobs:
           git config user.name "Taha Arefi"
           git config user.email "thaarfknight-star@users.noreply.github.com"
           git add assets/
-          git commit -m "chore(profile): refresh live Notera Dark Edition SVGs"
+          git commit -m "chore(profile): refresh live Chromatic Glitch SVGs"
           git push

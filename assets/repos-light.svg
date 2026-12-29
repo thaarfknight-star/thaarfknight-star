@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="366" viewBox="0 0 900 366" fill="none">
+  <rect width="900" height="366" rx="20" fill="#f1f5fb"/>
+  <rect x="14" y="14" width="872" height="338" rx="16" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="32" y="38" font-family="JetBrains Mono, Consolas, monospace" font-size="11" font-weight="700" fill="#0066ee">// PUBLIC REPOSITORIES (@thaarfknight-star)</text>
+  <text x="868" y="38" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" font-weight="700" fill="#e11d48">RUST · TAURI v2 · TS · REACT · KOTLIN · PYTHON · 2026-12-29 UTC</text>
+  <rect x="30" y="54" width="272" height="86" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="44" y="80" font-family="Space Grotesk, Segoe UI, sans-serif" font-size="15.5" font-weight="700" fill="#020617">nodera</text>
+  <rect x="220" y="65" width="70" height="20" rx="10" fill="#0066ee" fill-opacity="0.14" stroke="#0066ee" stroke-opacity="0.45"/>
+  <text x="255" y="78" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="700" fill="#020617">v1.35.0</text>
+  <text x="44" y="103" font-family="Inter, Segoe UI, sans-serif" font-size="10.8" fill="#475569">2D/3D CAD &amp; offline local-AI CCTV / network…</text>
+  <text x="44" y="125" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0369a1">TypeScript</text>
+  <text x="288" y="125" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="10" font-weight="700" fill="#e11d48">GitHub ↗</text>
+  <rect x="314" y="54" width="272" height="86" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="328" y="80" font-family="Space Grotesk, Segoe UI, sans-serif" font-size="15.5" font-weight="700" fill="#020617">nexora</text>
+  <rect x="504" y="65" width="70" height="20" rx="10" fill="#e11d48" fill-opacity="0.14" stroke="#e11d48" stroke-opacity="0.45"/>
+  <text x="539" y="78" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="700" fill="#020617">v2.4.1</text>
+  <text x="328" y="103" font-family="Inter, Segoe UI, sans-serif" font-size="10.8" fill="#475569">Windows 10/11 floating Dynamic Island &amp; offl…</text>
+  <text x="328" y="125" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0369a1">Rust</text>
+  <text x="572" y="125" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="10" font-weight="700" fill="#e11d48">GitHub ↗</text>
+  <rect x="598" y="54" width="272" height="86" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="612" y="80" font-family="Space Grotesk, Segoe UI, sans-serif" font-size="15.5" font-weight="700" fill="#020617">notera</text>
+  <rect x="788" y="65" width="70" height="20" rx="10" fill="#0066ee" fill-opacity="0.14" stroke="#0066ee" stroke-opacity="0.45"/>
+  <text x="823" y="78" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="700" fill="#020617">v0.12.1</text>
+  <text x="612" y="103" font-family="Inter, Segoe UI, sans-serif" font-size="10.8" fill="#475569">Fast offline-first OneNote-like lecture note…</text>
+  <text x="612" y="125" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0369a1">JavaScript</text>
+  <text x="856" y="125" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="10" font-weight="700" fill="#e11d48">GitHub ↗</text>
+  <rect x="30" y="152" width="272" height="86" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="44" y="178" font-family="Space Grotesk, Segoe UI, sans-serif" font-size="15.5" font-weight="700" fill="#020617">FlickCut</text>
+  <rect x="220" y="163" width="70" height="20" rx="10" fill="#e11d48" fill-opacity="0.14" stroke="#e11d48" stroke-opacity="0.45"/>
+  <text x="255" y="176" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="700" fill="#020617">Rust + React</text>
+  <text x="44" y="201" font-family="Inter, Segoe UI, sans-serif" font-size="10.8" fill="#475569">Gaming screen recorder with automatic clutch…</text>
+  <text x="44" y="223" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0369a1">Rust</text>
+  <text x="288" y="223" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="10" font-weight="700" fill="#e11d48">GitHub ↗</text>
+  <rect x="314" y="152" width="272" height="86" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="328" y="178" font-family="Space Grotesk, Segoe UI, sans-serif" font-size="15.5" font-weight="700" fill="#020617">LagSlice</text>
+  <rect x="504" y="163" width="70" height="20" rx="10" fill="#0066ee" fill-opacity="0.14" stroke="#0066ee" stroke-opacity="0.45"/>
+  <text x="539" y="176" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="700" fill="#020617">Rust</text>
+  <text x="328" y="201" font-family="Inter, Segoe UI, sans-serif" font-size="10.8" fill="#475569">Adaptive RTMP relay &amp; live stream optimizer…</text>
+  <text x="328" y="223" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0369a1">Rust</text>
+  <text x="572" y="223" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="10" font-weight="700" fill="#e11d48">GitHub ↗</text>
+  <rect x="598" y="152" width="272" height="86" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="612" y="178" font-family="Space Grotesk, Segoe UI, sans-serif" font-size="15.5" font-weight="700" fill="#020617">ReChat</text>
+  <rect x="788" y="163" width="70" height="20" rx="10" fill="#e11d48" fill-opacity="0.14" stroke="#e11d48" stroke-opacity="0.45"/>
+  <text x="823" y="176" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="700" fill="#020617">Rust + TS</text>
+  <text x="612" y="201" font-family="Inter, Segoe UI, sans-serif" font-size="10.8" fill="#475569">Kick live chat &amp; Donofa/MasterStream/Teleliv…</text>
+  <text x="612" y="223" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0369a1">Rust</text>
+  <text x="856" y="223" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="10" font-weight="700" fill="#e11d48">GitHub ↗</text>
+  <rect x="30" y="250" width="272" height="86" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="44" y="276" font-family="Space Grotesk, Segoe UI, sans-serif" font-size="15.5" font-weight="700" fill="#020617">DownBolt</text>
+  <rect x="220" y="261" width="70" height="20" rx="10" fill="#0066ee" fill-opacity="0.14" stroke="#0066ee" stroke-opacity="0.45"/>
+  <text x="255" y="274" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="700" fill="#020617">Rust</text>
+  <text x="44" y="299" font-family="Inter, Segoe UI, sans-serif" font-size="10.8" fill="#475569">Resilient multi-segment desktop download man…</text>
+  <text x="44" y="321" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0369a1">Rust</text>
+  <text x="288" y="321" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="10" font-weight="700" fill="#e11d48">GitHub ↗</text>
+  <rect x="314" y="250" width="272" height="86" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="328" y="276" font-family="Space Grotesk, Segoe UI, sans-serif" font-size="15.5" font-weight="700" fill="#020617">NerkhCheck</text>
+  <rect x="504" y="261" width="70" height="20" rx="10" fill="#e11d48" fill-opacity="0.14" stroke="#e11d48" stroke-opacity="0.45"/>
+  <text x="539" y="274" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="700" fill="#020617">Kotlin</text>
+  <text x="328" y="299" font-family="Inter, Segoe UI, sans-serif" font-size="10.8" fill="#475569">Android app for live USD, gold, coin &amp; crypt…</text>
+  <text x="328" y="321" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0369a1">Kotlin</text>
+  <text x="572" y="321" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="10" font-weight="700" fill="#e11d48">GitHub ↗</text>
+  <rect x="598" y="250" width="272" height="86" rx="12" fill="#f8fafc" stroke="#cbd5e1"/>
+  <text x="612" y="276" font-family="Space Grotesk, Segoe UI, sans-serif" font-size="15.5" font-weight="700" fill="#020617">TahaAiVisualizer</text>
+  <rect x="788" y="261" width="70" height="20" rx="10" fill="#0066ee" fill-opacity="0.14" stroke="#0066ee" stroke-opacity="0.45"/>
+  <text x="823" y="274" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-size="9.5" font-weight="700" fill="#020617">Python</text>
+  <text x="612" y="299" font-family="Inter, Segoe UI, sans-serif" font-size="10.8" fill="#475569">Real-time 9-mode PySide6 audio visualizer wi…</text>
+  <text x="612" y="321" font-family="JetBrains Mono, Consolas, monospace" font-size="10.5" font-weight="700" fill="#0369a1">Python</text>
+  <text x="856" y="321" text-anchor="end" font-family="JetBrains Mono, Consolas, monospace" font-size="10" font-weight="700" fill="#e11d48">GitHub ↗</text>
+</svg>
